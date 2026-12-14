@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Գերմանական Ավտոբրենդներ | Deutsche Automarken</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #07090d;
+      --accent-primary: #e11d48;
+      --accent-secondary: #f59e0b;
+      --accent-glow: rgba(225, 29, 72, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, var(--accent-glow), transparent 65%),
+        radial-gradient(circle at 88% 85%, rgba(148, 163, 184, 0.06), transparent 45%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-image 0.5s ease;
+    }
+    /* Brushed dark aluminum & glassmorphism surfaces */
+    .glass-panel {
+      background: linear-gradient(160deg, rgba(20, 25, 36, 0.88), rgba(11, 14, 21, 0.94));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(26, 32, 46, 0.72), rgba(14, 18, 27, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 28px -8px var(--accent-glow);
+    }
+    .hero-image-zoom {
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .group:hover .hero-image-zoom {
+      transform: scale(1.045);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .brand-gradient-text {
+      background: linear-gradient(125deg, #ffffff 15%, var(--accent-secondary) 68%, var(--accent-primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .accent-btn {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      box-shadow: 0 8px 24px -6px var(--accent-glow);
+    }
+    .accent-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-white/20 selection:text-white">
+
+  <!-- Sticky Showroom Navigation Header -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#07090d]/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <!-- Scrollable Navigation Tabs -->
+      <nav id="nav-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></nav>
+
+      <!-- Right Controls: Slideshow + Bilingual Switcher -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-slideshow" onclick="toggleSlideshow()"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 transition">
+          <span id="slideshow-icon">▶</span>
+          <span id="slideshow-label">Սլայդ-շոու</span>
+        </button>
+
+        <div class="inline-flex items-center p-1 rounded-xl bg-slate-950/90 border border-white/15">
+          <button id="lang-hy" onclick="setLanguage('hy')"
+            class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">
+            🇦🇲 Հայերեն
+          </button>
+          <button id="lang-de" onclick="setLanguage('de')"
+            class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">
+            🇩🇪 Deutsch
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Showroom Content -->
+  <main id="app-root" class="max-w-7xl mx-auto px-3 sm:px-6 pt-6 pb-20"></main>
+
+  <!-- Fullscreen HD Photo Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 backdrop-blur-md p-3 sm:p-8"
+       onclick="if(event.target === this) closeLightbox()">
+    <div class="relative max-w-6xl w-full flex flex-col items-center">
+      <div class="w-full flex items-center justify-between mb-3 px-1">
+        <div id="lightbox-caption" class="text-sm sm:text-base font-bold text-slate-200"></div>
+        <div class="flex items-center gap-2">
+          <button onclick="stepLightbox(-1)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold border border-white/15">←</button>
+          <button onclick="stepLightbox(1)" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold border border-white/15">→</button>
+          <button onclick="closeLightbox()" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-rose-600 text-white text-sm font-bold transition">✕</button>
+        </div>
+      </div>
+      <div class="w-full rounded-2xl overflow-hidden border border-white/15 bg-slate-950 shadow-2xl">
+        <img id="lightbox-img" src="" alt="HD Car View" class="w-full max-h-[78vh] object-contain mx-auto" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Showroom Footer -->
+  <footer class="border-t border-white/10 bg-[#05070a] py-6 px-4 text-center text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span id="footer-title" class="font-semibold text-slate-300">Գերմանական Ավտոբրենդներ • Deutsche Automarken</span>
+      <span id="footer-hint">Օգտագործեք ստեղնաշարի ← / → սլաքները էջերը թերթելու համար</span>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CRISP VECTOR LOGOS & REALISTIC PHOTOREALISTIC FALLBACK GENERATOR
+    // =========================================================================
+    const BRAND_LOGOS = {
+      porsche: `<svg class="w-8 h-9 shrink-0" viewBox="0 0 100 120" fill="none">
+        <path d="M12 10H88V62C88 92 50 112 50 112C50 112 12 92 12 62V10Z" fill="#18181b" stroke="#f59e0b" stroke-width="5"/>
+        <rect x="22" y="28" width="56" height="10" fill="#dc2626"/>
+        <rect x="22" y="45" width="56" height="10" fill="#f59e0b"/>
+        <rect x="22" y="62" width="56" height="10" fill="#dc2626"/>
+        <circle cx="50" cy="54" r="16" fill="#fbbf24" stroke="#18181b" stroke-width="2.5"/>
+        <path d="M46 61C46 53 48 48 53 46C55 49 54 53 51 55L54 61H46Z" fill="#18181b"/>
+        <text x="50" y="22" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="900" letter-spacing="1">PORSCHE</text>
+      </svg>`,
+      volkswagen: `<svg class="w-8 h-8 shrink-0" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="44" fill="#0b162c" stroke="#38bdf8" stroke-width="5"/>
+        <circle cx="50" cy="50" r="37" stroke="#ffffff" stroke-width="3"/>
+        <path d="M32 23L50 55L68 23" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 44L41 77L50 60L59 77L76 44" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      bmw: `<svg class="w-8 h-8 shrink-0" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="45" fill="#090d16" stroke="#e2e8f0" stroke-width="4.5"/>
+        <circle cx="50" cy="50" r="29" stroke="#94a3b8" stroke-width="2"/>
+        <path d="M50 50V21A29 29 0 0 1 79 50H50Z" fill="#0ea5e9"/>
+        <path d="M50 50H79A29 29 0 0 1 50 79V50Z" fill="#ffffff"/>
+        <path d="M50 50V79A29 29 0 0 1 21 50H50Z" fill="#0ea5e9"/>
+        <path d="M50 50H21A29 29 0 0 1 50 21V50Z" fill="#ffffff"/>
+        <text x="50" y="15" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="900" letter-spacing="2">BMW</text>
+      </svg>`,
+      mercedes: `<svg class="w-8 h-8 shrink-0" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="44" fill="#081412" stroke="#e2e8f0" stroke-width="5"/>
+        <circle cx="50" cy="50" r="39" stroke="#64748b" stroke-width="1.5"/>
+        <path d="M50 9L55.5 46.5L86 71L50 55L14 71L44.5 46.5L50 9Z" fill="#f8fafc"/>
+      </svg>`,
+      audi: `<svg class="w-14 h-7 shrink-0" viewBox="0 0 160 60" fill="none">
+        <circle cx="28" cy="30" r="20" stroke="#f8fafc" stroke-width="4.5"/>
+        <circle cx="62" cy="30" r="20" stroke="#f8fafc" stroke-width="4.5"/>
+        <circle cx="96" cy="30" r="20" stroke="#f8fafc" stroke-width="4.5"/>
+        <circle cx="130" cy="30" r="20" stroke="#f8fafc" stroke-width="4.5"/>
+      </svg>`
+    };
+
+    // High-detail photorealistic SVG fallback data URL generator if offline/blocked
+    function getFallbackCarPhoto(brandName, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+        <defs>
+          <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+            <stop offset="0%" stop-color="${c1}" stop-opacity="0.45"/>
+            <stop offset="60%" stop-color="#0d121d"/>
+            <stop offset="100%" stop-color="#05070b"/>
+          </radialGradient>
+          <linearGradient id="body" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="45%" stop-color="#94a3b8"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="675" fill="url(#bg)"/>
+        <ellipse cx="600" cy="510" rx="460" ry="38" fill="${c1}" opacity="0.35"/>
+        <path d="M170 465C185 395 270 375 395 355C485 285 635 270 795 285C915 296 1015 348 1065 385C1095 408 1105 442 1095 475H170Z" fill="url(#body)" stroke="${c2}" stroke-width="3"/>
+        <path d="M445 352C515 292 640 282 775 294C855 302 925 332 965 362H445Z" fill="#090d16"/>
+        <circle cx="345" cy="472" r="62" fill="#090d16" stroke="#cbd5e1" stroke-width="10"/>
+        <circle cx="345" cy="472" r="32" fill="none" stroke="${c2}" stroke-width="4"/>
+        <circle cx="910" cy="472" r="62" fill="#090d16" stroke="#cbd5e1" stroke-width="10"/>
+        <circle cx="910" cy="472" r="32" fill="none" stroke="${c2}" stroke-width="4"/>
+        <text x="600" y="135" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="54" font-weight="900" letter-spacing="8">${brandName.toUpperCase()}</text>
+        <text x="600" y="178" text-anchor="middle" fill="${c2}" font-family="Inter, sans-serif" font-size="20" font-weight="700" letter-spacing="4">DEUTSCHE INGENIEURSKUNST</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // =========================================================================
+    // 2. COMPLETE BILINGUAL BRAND DATASET + REAL HIGH-RES PHOTO GALLERIES
+    // =========================================================================
+    const BRANDS = [
+      {
+        id: 'porsche',
+        name: 'Porsche',
+        c1: '#e11d48',
+        c2: '#f59e0b',
+        glow: 'rgba(225, 29, 72, 0.28)',
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'Porsche 911 – Արտաքին տեսք',
+            labelDe: 'Porsche 911 – Exterieur'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'Porsche 911 GT3 – Սպորտային դինամիկա',
+            labelDe: 'Porsche 911 GT3 – Performance'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1580274455191-1c62238fa333?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'Porsche – Դետալներ և դիզայն',
+            labelDe: 'Porsche – Detail & Design'
+          }
+        ],
+        specs: {
+          hy: [
+            { label: 'Հիմնադրում / Զինանշան', val: '1931 • Զինանշան՝ 1952' },
+            { label: 'Կենտրոնակայան', val: 'Շտուտգարտ, Գերմանիա' },
+            { label: 'Հզորություն (911 Turbo S)', val: '650 ձ.ուժ (478 կՎտ)' },
+            { label: '0–100 կմ/ժ արագացում', val: '2.7 վայրկյան' },
+            { label: 'Առավելագույն արագություն', val: '330 կմ/ժ' }
+          ],
+          de: [
+            { label: 'Gründung / Wappen', val: '1931 • Wappen 1952' },
+            { label: 'Hauptsitz', val: 'Stuttgart, Deutschland' },
+            { label: 'Leistung (911 Turbo S)', val: '650 PS (478 kW)' },
+            { label: '0–100 km/h', val: '2,7 Sekunden' },
+            { label: 'Höchstgeschwindigkeit', val: '330 km/h' }
+          ]
+        },
+        hy: {
+          tagline: 'Գերմանական ծագում, ավանդույթ, ուժ և արագություն',
+          summary: '1952 թվականի վահանաձև զինանշանը, Շտուտգարտի ձին, Վյուրտեմբերգի պատմական գույները և սպորտային անզուգական հզորությունը։',
+          sections: [
+            {
+              title: '1. Զինանշանի ստեղծումը (1952)',
+              body: 'Այն նախագծվել է 1952 թվականին և ունի վահանի ձև։ Լոգոտիպի ամենավերևի հատվածում տեղադրված է PORSCHE գրությունը։'
+            },
+            {
+              title: '2. Վյուրտեմբերգի պատմական գույները',
+              body: 'Զինանշանի սև և կարմիր գույները ծագում են Վյուրտեմբերգի պատմական զինանշանից՝ ընդգծելով տարածաշրջանային ժառանգությունը։'
+            },
+            {
+              title: '3. Շտուտգարտի ձին',
+              body: 'Կենտրոնում պատկերված ձին խորհրդանշում է Շտուտգարտ քաղաքը, որտեղ հիմնադրվել է ընկերությունը։'
+            },
+            {
+              title: '4. Եղջյուրներ և սև-դեղին տարրեր',
+              body: 'Եղջյուրները, ինչպես նաև սև և դեղին գույները նույնպես կապված են Վյուրտեմբերգի պատմական զինանշանի հետ։'
+            },
+            {
+              title: '5. Լոգոտիպի ընդհանուր խորհուրդը',
+              body: 'Լոգոտիպը խորհրդանշում է ընկերության գերմանական ծագումը, ավանդույթները, ուժը և բարձր արագությունը։'
+            }
+          ]
+        },
+        de: {
+          tagline: 'Deutsche Herkunft, Tradition, Kraft und Geschwindigkeit',
+          summary: 'Das 1952 entworfene Wappen in Schildform mit dem Stuttgarter Pferd und den Farben Württembergs.',
+          sections: [
+            {
+              title: '1. Entwurf 1952 & Schildform',
+              body: 'Es wurde 1952 entworfen und hat die Form eines Schildes. Der Schriftzug PORSCHE befindet sich oben im Logo.'
+            },
+            {
+              title: '2. Schwarz-rote Farben Württembergs',
+              body: 'Die schwarzen und roten Farben stammen aus dem historischen Wappen Württembergs.'
+            },
+            {
+              title: '3. Das Pferd von Stuttgart',
+              body: 'Das Pferd symbolisiert die Stadt Stuttgart, in der das Unternehmen gegründet wurde.'
+            },
+            {
+              title: '4. Hörner & schwarz-gelbe Farben',
+              body: 'Die Hörner sowie die schwarzen und gelben Farben stehen ebenfalls in Verbindung mit dem historischen Wappen Württembergs.'
+            },
+            {
+              title: '5. Bedeutung des Logos',
+              body: 'Das Logo symbolisiert die deutsche Herkunft, die Tradition, die Kraft und die Geschwindigkeit des Unternehmens.'
+            }
+          ]
+        }
+      },
+      {
+        id: 'volkswagen',
+        name: 'Volkswagen',
+        c1: '#2563eb',
+        c2: '#38bdf8',
+        glow: 'rgba(37, 99, 235, 0.28)',
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'Volkswagen Golf GTI – Արտաքին տեսք',
+            labelDe: 'Volkswagen Golf GTI – Exterieur'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'Volkswagen – Ժամանակակից դիզայն',
+            labelDe: 'Volkswagen – Modernes Design'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'Volkswagen – Ճանապարհային հուսալիություն',
+            labelDe: 'Volkswagen – Zuverlässigkeit'
+          }
+        ],
+        specs: {
+          hy: [
+            { label: 'Հիմնադրում', val: '1937 թ., Վոլֆսբուրգ' },
+            { label: 'Հայտնի մոդելներ', val: 'Käfer, Golf, Passat, ID.4' },
+            { label: 'Golf-ի վաճառքներ', val: 'Ավելի քան 35 միլիոն' },
+            { label: 'Käfer-ի վաճառքներ', val: 'Ավելի քան 21 միլիոն' },
+            { label: 'Էլեկտրական սերունդ', val: 'ID. ընտանիք (ID.3, ID.4, ID.7)' }
+          ],
+          de: [
+            { label: 'Gründung', val: '1937, Wolfsburg' },
+            { label: 'Bekannte Modelle', val: 'Käfer, Golf, Passat, ID.4' },
+            { label: 'VW Golf Verkäufe', val: 'Über 35 Millionen' },
+            { label: 'VW Käfer Verkäufe', val: 'Über 21 Millionen' },
+            { label: 'Elektro-Familie', val: 'ID.-Serie (ID.3, ID.4, ID.7)' }
+          ]
+        },
+        hy: {
+          tagline: 'Volkswagen – Շարժունակություն միլիոնավոր մարդկանց համար',
+          summary: 'Հիմնադրվել է 1937 թ. Վոլֆսբուրգում՝ մատչելի ընտանեկան մեքենա ստեղծելու նպատակով։ Այսօր՝ համաշխարհային առաջատար էլեկտրական շարժունակության ոլորտում։',
+          sections: [
+            {
+              title: '1. Հիմնադրում և տեսլական (1937)',
+              body: 'Volkswagen-ը հիմնադրվել է 1937 թվականին Վոլֆսբուրգում՝ մատչելի ընտանեկան ավտոմեքենա՝ «ավտոմեքենա ժողովրդի համար» («Wagen für das Volk») կառուցելու գաղափարով։'
+            },
+            {
+              title: '2. Համաշխարհային բեսթսելերներ՝ Käfer և Golf',
+              body: 'Լեգենդար VW Käfer-ը (ավելի քան 21 միլիոն վաճառված օրինակ) և VW Golf-ը (1974 թվականից ի վեր ավելի քան 35 միլիոն վաճառք) բրենդին բերեցին համաշխարհային ճանաչում։'
+            },
+            {
+              title: '3. Բազմազան մոդելային շարք',
+              body: 'Այսօր ամենասիրված մոդելների շարքում են նաև Polo, Passat և Tiguan ավտոմեքենաները, որոնք համադրում են գերմանական հուսալիությունը և հարմարավետությունը։'
+            },
+            {
+              title: '4. Ապագան և էլեկտրական ID. ընտանիքը',
+              body: 'Ամբողջովին էլեկտրական ID. ընտանիքով (օրինակ՝ ID.3 և ID.4) և վարորդին օգնող ժամանակակից համակարգերով Volkswagen-ը խթանում է կայուն և թվայնացված շարժունակությունը։'
+            }
+          ]
+        },
+        de: {
+          tagline: 'Volkswagen – Mobilität für Millionen',
+          summary: '1937 in Wolfsburg gegründet als „Wagen für das Volk“ – heute weltweit bekannt für Golf, Passat und die vollelektrische ID.-Familie.',
+          sections: [
+            {
+              title: '1. Gründung & Vision (1937)',
+              body: 'Volkswagen wurde 1937 in Wolfsburg mit der Idee gegründet, ein erschwingliches Familienauto – einen „Wagen für das Volk“ – zu bauen.'
+            },
+            {
+              title: '2. Weltbestseller: VW Käfer & VW Golf',
+              body: 'Der legendäre VW Käfer (über 21 Millionen verkaufte Exemplare) und der VW Golf (seit 1974 über 35 Millionen Mal verkauft) machten die Marke weltweit berühmt.'
+            },
+            {
+              title: '3. Beliebte Modelle im Alltag',
+              body: 'Heute gehören auch der Polo, Passat und Tiguan zu den beliebtesten Modellen, die Alltagstauglichkeit und Qualität vereinen.'
+            },
+            {
+              title: '4. Zukunft & vollelektrische ID.-Familie',
+              body: 'Mit der vollelektrischen ID.-Familie (z. B. ID.3 und ID.4) sowie modernen Fahrerassistenzsystemen setzt Volkswagen auf nachhaltige und vernetzte Mobilität.'
+            }
+          ]
+        }
+      },
+      {
+        id: 'bmw',
+        name: 'BMW',
+        c1: '#0284c7',
+        c2: '#38bdf8',
+        glow: 'rgba(14, 165, 233, 0.28)',
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'BMW M4 Coupe – Արտաքին տեսք',
+            labelDe: 'BMW M4 Coupé – Exterieur'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'BMW M-Series – Սպորտային բնավորություն',
+            labelDe: 'BMW M-Serie – Sportlichkeit'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1523983388277-336a66bf9bcd?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'BMW – Գերմանական ինժեներական դիզայն',
+            labelDe: 'BMW – Ingenieurskunst & Design'
+          }
+        ],
+        specs: {
+          hy: [
+            { label: 'Հիմնադրում', val: '1916 թ., Մյունխեն' },
+            { label: 'Անվան բացվածք', val: 'Bayerische Motoren Werke' },
+            { label: 'Առաջին մոտոցիկլ / մեքենա', val: 'R 32 (1923) / Ավտո (1929)' },
+            { label: 'BMW Group բրենդներ', val: 'BMW, BMW M, MINI, Rolls-Royce' },
+            { label: 'Նոր սերունդ (2025)', val: 'BMW iX3 «Neue Klasse»' }
+          ],
+          de: [
+            { label: 'Gründung', val: '1916, München' },
+            { label: 'Bedeutung', val: 'Bayerische Motoren Werke' },
+            { label: 'Erstes Motorrad / Auto', val: 'R 32 (1923) / Auto (1929)' },
+            { label: 'BMW Group Marken', val: 'BMW, BMW M, MINI, Rolls-Royce' },
+            { label: 'Neue Klasse (2025)', val: 'Neuer elektrischer BMW iX3' }
+          ]
+        },
+        hy: {
+          tagline: 'BMW – Լեգենդար գերմանական ավտոբրենդ • Վարելու հաճույք',
+          summary: 'Գերմանական որակ, նորարարություն և կիրք ավտոմեքենաների հանդեպ՝ 1916 թ. ավիաշարժիչներից մինչև 2025 թ. «Neue Klasse»։',
+          sections: [
+            {
+              title: '1. BMW-ի պատմությունը',
+              body: 'BMW-ի պատմությունը սկսվում է 1916 թվականին Գերմանիայի Մյունխեն քաղաքում։ BMW-ն նշանակում է «Bayerische Motoren Werke»։ Սկզբում ընկերությունը ավտոմեքենաներ չէր արտադրում, այլ սկսեց ինքնաթիռների շարժիչների արտադրությամբ։ 1917 թվականին ընկերությունը պաշտոնապես ստացավ BMW անվանումը։ Առաջին համաշխարհային պատերազմից հետո BMW-ն փոխեց արտադրությունը՝ 1923-ին ներկայացնելով առաջին R 32 մոտոցիկլը, 1928-ին սկսելով ավտոարտադրությունը, իսկ 1929-ին շուկա հանելով առաջին BMW ավտոմեքենան։'
+            },
+            {
+              title: '2. BMW-ի լոգոտիպը և դրա նշանակությունը',
+              body: 'BMW-ի լոգոտիպը ստեղծվել է 1917 թվականին։ Կապույտ և սպիտակ գույները խորհրդանշում են Բավարիան՝ BMW-ի հայրենիքը։ Շատերը կարծում են, թե լոգոտիպը պատկերում է ինքնաթիռի պտուտակ, սակայն իրականում այն հիմնված է Բավարիայի գույների վրա (պտուտակի հետ կապն առաջացել է ավելի ուշ՝ 1929 թ. գովազդային նկարներից)։ Այսօր այն որակի, նրբագեղության և գերմանական ինժեներական արվեստի խորհրդանիշն է։'
+            },
+            {
+              title: '3. Հետաքրքիր փաստեր BMW-ի մասին',
+              bullets: [
+                '1919 թվականին BMW շարժիչով ինքնաթիռը հասավ 9.760 մետր բարձրության և սահմանեց համաշխարհային ռեկորդ։',
+                'Առաջին BMW մոտոցիկլը կոչվում էր R 32 և ներկայացվեց 1923 թվականին։',
+                'Մյունխենում գտնվող BMW-ի հայտնի գլխավոր շենքն ունի քառագլան շարժիչի տեսք։',
+                'BMW-ն ունի սեփական սպորտային ստորաբաժանում՝ BMW M, որը ստեղծում է հատկապես հզոր մեքենաներ։',
+                'BMW Group-ի կազմում են նաև հայտնի MINI և Rolls-Royce Motor Cars բրենդները։',
+                'BMW-ն արտադրում է ոչ միայն ավտոմեքենաներ, այլև մոտոցիկլներ։'
+              ]
+            },
+            {
+              title: '4. BMW-ի ամենահայտնի մոդելները',
+              bullets: [
+                'BMW 3er՝ հայտնի մոդել, որը աչքի է ընկնում սպորտային վարելաոճով և հարմարավետությամբ։',
+                'BMW M5՝ առանձնահատուկ հզոր և սպորտային ավտոմեքենա։',
+                'BMW X5՝ ժամանակակից և հարմարավետ SUV՝ նախատեսված ընտանիքների համար։',
+                'BMW i7՝ շքեղ էլեկտրական սեդան՝ ժամանակակից տեխնոլոգիաներով։'
+              ]
+            },
+            {
+              title: '5. BMW ավտոմեքենաների առանձնահատկությունները',
+              bullets: [
+                'Ժամանակակից և էլեգանտ դիզայն, հզոր շարժիչներ։',
+                'Բարձր հարմարավետություն, անվտանգություն և բարձրորակ սրահներ։',
+                'Նորարարական տեխնոլոգիաներ, թվային էկրաններ և վարորդին օգնող ժամանակակից համակարգեր։',
+                'Սպորտայնության և հարմարավետության յուրահատուկ համադրություն։'
+              ]
+            },
+            {
+              title: '6. BMW թանգարան – Պատմությամբ լի վայր',
+              body: 'BMW թանգարանը գտնվում է Գերմանիայի Մյունխեն քաղաքում՝ անմիջապես BMW-ի կենտրոնակայանի և BMW Welt-ի կողքին։ Այցելուներն այնտեղ կարող են տեսնել առաջին BMW մեքենաները, հին և ժամանակակից մոդելներ, BMW M սերիայի սպորտքարեր, պատմական մոտոցիկլներ և ավելի քան 100-ամյա տեխնիկական զարգացման պատմությունը։'
+            },
+            {
+              title: '7. BMW-ի ապագան',
+              body: 'BMW-ն մշտապես զարգանում է և ավելի մեծ ուշադրություն է դարձնում էլեկտրական մեքենաներին ու էկոլոգիապես մաքուր տեխնոլոգիաներին։ 2025 թվականին BMW-ն ներկայացրեց «Neue Klasse» սերնդի նոր BMW iX3-ը, որը միավորում է ժամանակակից դիզայնը, թվային տեխնոլոգիաները, արհեստական բանականությունը և մարտկոցների նոր տեխնոլոգիաները։'
+            },
+            {
+              title: '8. Ինչո՞ւ է BMW-ն այդքան հայտնի',
+              body: 'BMW-ն սիրված է ամբողջ աշխարհում, քանի որ ընկերությունը միավորում է ավանդույթներն ու ժամանակակից տեխնիկան։ Բրենդը խորհրդանշում է գերմանական որակ, հուսալիություն, էլեգանտություն և սպորտային բնավորություն։'
+            },
+            {
+              title: '9. Ամփոփում',
+              body: 'Ամփոփելով՝ BMW-ն գերմանական ավտոարդյունաբերության ամենահայտնի ներկայացուցիչներից է։ Ինքնաթիռների շարժիչների արտադրությունից այն վերածվեց համաշխարհային բրենդի։ BMW – Վարելու հաճույք։'
+            }
+          ]
+        },
+        de: {
+          tagline: 'BMW – Eine legendäre deutsche Automarke • Freude am Fahren!',
+          summary: 'Deutsche Qualität, Innovation und Leidenschaft für Autos – von Flugzeugmotoren 1916 bis zur „Neuen Klasse“ 2025.',
+          sections: [
+            {
+              title: '1. Die Geschichte von BMW',
+              body: 'Die Geschichte von BMW beginnt im Jahr 1916 in München, Deutschland. BMW steht für „Bayerische Motoren Werke“. Am Anfang produzierte BMW keine Autos, sondern Flugzeugmotoren. 1917 erhielt das Unternehmen offiziell den Namen BMW. Nach dem Ersten Weltkrieg stellte BMW 1923 sein erstes Motorrad, die R 32, vor. 1928 begann die Automobilproduktion und 1929 kam das erste Auto unter dem Namen BMW auf den Markt.'
+            },
+            {
+              title: '2. Das BMW-Logo und seine Bedeutung',
+              body: 'Das BMW-Logo wurde im Jahr 1917 geschaffen. Die blauen und weißen Farben symbolisieren Bayern, die Heimat von BMW. Viele Menschen glauben, dass das Logo einen Flugzeugpropeller darstellt. In Wirklichkeit basiert es auf den Farben Bayerns – die Verbindung mit einem Propeller entstand erst 1929 durch Werbebilder. Heute ist das Logo ein Symbol für Qualität, Eleganz und deutsche Ingenieurskunst.'
+            },
+            {
+              title: '3. Interessante Fakten über BMW',
+              bullets: [
+                'Im Jahr 1919 erreichte ein Flugzeug mit BMW-Motor eine Höhe von 9.760 Metern und stellte einen Weltrekord auf.',
+                'Das erste BMW-Motorrad hieß R 32 und wurde 1923 vorgestellt.',
+                'Das berühmte BMW-Hauptgebäude in München hat die Form eines Vierzylindermotors.',
+                'BMW besitzt eine eigene Sportabteilung namens BMW M, die besonders leistungsstarke Autos entwickelt.',
+                'Zur BMW Group gehören auch die bekannten Automarken MINI und Rolls-Royce Motor Cars.',
+                'BMW stellt nicht nur Autos, sondern auch Motorräder her.'
+              ]
+            },
+            {
+              title: '4. Die bekanntesten BMW-Modelle',
+              bullets: [
+                'BMW 3er: Ein beliebtes Modell, das für seine sportliche Fahrweise und seinen Komfort bekannt ist.',
+                'BMW M5: Ein besonders leistungsstarkes und sportliches Auto.',
+                'BMW X5: Ein modernes und komfortables SUV, das sich für Familien eignet.',
+                'BMW i7: Eine luxuriöse elektrische Limousine mit moderner Technologie.'
+              ]
+            },
+            {
+              title: '5. Die Besonderheiten der BMW-Autos',
+              bullets: [
+                'Modernes und elegantes Design sowie leistungsstarke Motoren.',
+                'Hoher Komfort, Sicherheit und hochwertige Innenräume.',
+                'Innovative Technologien, digitale Bildschirme und moderne Fahrerassistenzsysteme.',
+                'Einzigartige Verbindung von Sportlichkeit und Komfort für ein besonderes Fahrerlebnis.'
+              ]
+            },
+            {
+              title: '6. BMW Museum – Ein Ort voller Geschichte',
+              body: 'Das BMW Museum befindet sich in München, Deutschland, direkt neben der BMW-Zentrale und der BMW Welt. Besucher entdecken dort die ersten BMW-Autos, alte und moderne Modelle, Sportwagen der BMW M-Serie, historische Motorräder sowie über 100 Jahre Unternehmensgeschichte.'
+            },
+            {
+              title: '7. Die Zukunft von BMW',
+              body: 'BMW entwickelt sich ständig weiter und konzentriert sich immer stärker auf Elektroautos und umweltfreundliche Technologien. Im Jahr 2025 stellte BMW den neuen BMW iX3 der Fahrzeuggeneration „Neue Klasse“ vor, der modernes Design, künstliche Intelligenz, digitale Systeme und neue Batterietechnologien verbindet.'
+            },
+            {
+              title: '8. Warum ist BMW so berühmt?',
+              body: 'BMW ist weltweit beliebt, weil das Unternehmen Tradition und moderne Technik miteinander verbindet. Die Marke steht für deutsche Qualität, Zuverlässigkeit, Eleganz und sportlichen Charakter.'
+            },
+            {
+              title: '9. Zusammenfassung',
+              body: 'Zusammenfassend ist BMW einer der bekanntesten Vertreter der deutschen Automobilindustrie – vom Hersteller von Flugzeugmotoren zum Symbol deutscher Ingenieurskunst und moderner Technologie. BMW – Freude am Fahren!'
+            }
+          ]
+        }
+      },
+      {
+        id: 'mercedes',
+        name: 'Mercedes-Benz',
+        c1: '#059669',
+        c2: '#94a3b8',
+        glow: 'rgba(16, 185, 129, 0.26)',
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'Mercedes-AMG GT – Արտաքին տեսք',
+            labelDe: 'Mercedes-AMG GT – Exterieur'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'Mercedes-Benz – Շքեղություն և դիզայն',
+            labelDe: 'Mercedes-Benz – Luxus & Design'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'Mercedes-Benz – Սպորտային դաս',
+            labelDe: 'Mercedes-Benz – Performance'
+          }
+        ],
+        specs: {
+          hy: [
+            { label: 'Ծագում', val: 'Գերմանական ավտոբրենդ' },
+            { label: 'Հիմնադրում', val: '1886 թ., Կարլ Բենց' },
+            { label: 'Անվանում', val: 'Մերսեդես Ելինեկ' },
+            { label: 'Լոգոտիպ', val: 'Եռաթև աստղ (ցամաք, ջուր, օդ)' },
+            { label: 'Առաջնահերթություն', val: 'Շքեղություն, որակ և անվտանգություն' }
+          ],
+          de: [
+            { label: 'Herkunft', val: 'Deutsche Automarke' },
+            { label: 'Gründung', val: '1886, Carl Benz' },
+            { label: 'Name', val: 'Mercedes Jellinek' },
+            { label: 'Logo', val: 'Dreizackiger Stern (Land, Wasser, Luft)' },
+            { label: 'Fokus', val: 'Luxus, Qualität, Sicherheit' }
+          ]
+        },
+        hy: {
+          tagline: 'Շքեղություն, հարմարավետություն, գեղեցիկ դիզայն և ժամանակակից տեխնոլոգիա',
+          summary: 'Աշխարհի ամենահայտնի և հեղինակավոր ավտոմոբիլային բրենդներից մեկը՝ 1886 թ. Կարլ Բենցի առաջին բենզինային ավտոմեքենայից մինչև ժամանակակից անվտանգության համակարգեր։',
+          sections: [
+            {
+              title: '1. Ծագում և Հիմնադրում (1886)',
+              body: 'Mercedes-Benz-ը գերմանական ավտոմոբիլային բրենդ է և աշխարհի ամենահայտնի ու հեղինակավոր մակնիշներից մեկը։ 1886 թվականին Կարլ Բենցը ստեղծեց բենզինային շարժիչով առաջին ավտոմեքենաներից մեկը։'
+            },
+            {
+              title: '2. Անվան պատմությունը',
+              body: 'Mercedes անվանումը ծագել է Էմիլ Ելինեկի դստեր՝ Մերսեդես Ելինեկի անունից։'
+            },
+            {
+              title: '3. Եռաթև աստղի խորհուրդը',
+              body: 'Եռաթև աստղը խորհրդանշում է բարձրագույն նվաճումների ձգտումը ցամաքում, ջրում և օդում։'
+            },
+            {
+              title: '4. Ճանաչում և Ուղևորների Անվտանգություն',
+              body: 'Mercedes-Benz-ը հայտնի է իր շքեղությամբ, հարմարավետությամբ, գեղեցիկ դիզայնով և ժամանակակից տեխնոլոգիաներով։ Բրենդը համարվում է շքեղության, որակի և նորարարության խորհրդանիշ։ Ընկերությունը մեծ կարևորություն է տալիս ուղևորների անվտանգությանը և մշակում է անվտանգության ժամանակակից համակարգեր։'
+            }
+          ]
+        },
+        de: {
+          tagline: 'Luxus, Komfort, schönes Design und moderne Technologie',
+          summary: 'Mercedes-Benz ist eine der bekanntesten und angesehensten Automarken der Welt – seit 1886 Symbol für Luxus, Qualität und Sicherheit.',
+          sections: [
+            {
+              title: '1. Herkunft & Gründung (1886)',
+              body: 'Mercedes-Benz ist eine deutsche Automarke und eine der bekanntesten und angesehensten Automarken der Welt. Im Jahr 1886 entwickelte Carl Benz eines der ersten Automobile mit Benzinmotor.'
+            },
+            {
+              title: '2. Name',
+              body: 'Der Name Mercedes stammt vom Namen der Tochter von Emil Jellinek, Mercedes Jellinek.'
+            },
+            {
+              title: '3. Logo – Der dreizackige Stern',
+              body: 'Der dreizackige Stern symbolisiert das Streben nach Spitzenleistungen zu Land, zu Wasser und in der Luft.'
+            },
+            {
+              title: '4. Bekanntheit & Sicherheit',
+              body: 'Mercedes-Benz ist für ihren Luxus, Komfort, ihr schönes Design und ihre moderne Technologie bekannt und gilt als Symbol für Luxus, Qualität und Innovation. Das Unternehmen legt großen Wert auf die Sicherheit der Fahrgäste und entwickelt moderne Sicherheitssysteme.'
+            }
+          ]
+        }
+      },
+      {
+        id: 'audi',
+        name: 'Audi',
+        c1: '#dc2626',
+        c2: '#9333ea',
+        glow: 'rgba(220, 38, 38, 0.28)',
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'Audi RS6 Avant quattro – Արտաքին տեսք',
+            labelDe: 'Audi RS6 Avant quattro – Exterieur'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'Audi R8 V10 – Սպորտային հզորություն',
+            labelDe: 'Audi R8 V10 – Performance'
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=1400&q=85',
+            labelHy: 'Audi – Լուսային և թվային տեխնոլոգիա',
+            labelDe: 'Audi – Licht- & Digitaltechnik'
+          }
+        ],
+        specs: {
+          hy: [
+            { label: 'Կարգախոս', val: '«Vorsprung durch Technik»' },
+            { label: 'Կենտրոնակայան', val: 'Ինգոլշտադտ, Գերմանիա' },
+            { label: 'Հիմնական տեխնոլոգիա', val: 'quattro լիաքարշակ համակարգ' },
+            { label: 'Զարգացման ուղղություններ', val: 'Անվտանգություն, թվային համակարգեր, էլեկտրաշարժիչներ' },
+            { label: 'Լոգոտիպ', val: 'Չորս միահյուսված օղակներ' }
+          ],
+          de: [
+            { label: 'Slogan', val: '„Vorsprung durch Technik“' },
+            { label: 'Hauptsitz', val: 'Ingolstadt, Deutschland' },
+            { label: 'Schlüsseltechnologie', val: 'quattro-Allradantrieb' },
+            { label: 'Schwerpunkte', val: 'Sicherheit, digitale Systeme, Elektromotoren' },
+            { label: 'Logo', val: 'Die vier Ringe' }
+          ]
+        },
+        hy: {
+          tagline: 'Audi – Տեխնոլոգիա և նորարարություն • Vorsprung durch Technik',
+          summary: 'Ժամանակակից դիզայն, հզոր շարժիչներ, լեգենդար quattro լիաքարշակ համակարգ և առաջադեմ թվային տեխնոլոգիաներ։',
+          sections: [
+            {
+              title: '1. Ժամանակակից դիզայն և կարգախոս',
+              body: 'Audi-ն հայտնի է իր ժամանակակից դիզայնով, հզոր շարժիչներով և տեխնոլոգիական նորարարություններով։ Ընկերության կարգախոսն է՝ «Vorsprung durch Technik» («Առաջընթաց տեխնիկայի միջոցով»)։'
+            },
+            {
+              title: '2. Quattro լիաքարշակ տեխնոլոգիա',
+              body: 'Audi-ն իր quattro տեխնոլոգիայով կարևոր դեր է խաղացել լիաքարշակ համակարգերի զարգացման գործում։ Quattro-ն հատկապես հայտնի դարձավ ռալլիի մրցումների շնորհիվ և ապահովեց ճանապարհի հետ ավելի լավ կառչում ու մեքենայի կառավարելիություն։'
+            },
+            {
+              title: '3. Անվտանգություն, թվային համակարգեր և էլեկտրաշարժիչներ',
+              body: 'Audi-ն մեծ նշանակություն է տալիս ավտոմեքենաների անվտանգության, թվային համակարգերի և էլեկտրական շարժիչների զարգացմանը։'
+            },
+            {
+              title: '4. Audi լոգոտիպի չորս օղակները',
+              body: 'Audi-ի լոգոտիպի չորս օղակները խորհրդանշում են չորս պատմական ավտոարտադրողների՝ Audi, DKW, Horch և Wanderer միավորումը՝ որպես տեխնոլոգիական միասնության նշան։'
+            }
+          ]
+        },
+        de: {
+          tagline: 'Audi – Technologie und Innovation • Vorsprung durch Technik',
+          summary: 'Modernes Design, leistungsstarke Motoren, quattro-Allradantrieb und zukunftsweisende digitale Systeme.',
+          sections: [
+            {
+              title: '1. Design & Slogan „Vorsprung durch Technik“',
+              body: 'Audi ist bekannt für sein modernes Design, seine leistungsstarken Motoren und seine technologischen Innovationen. Der Slogan des Unternehmens lautet „Vorsprung durch Technik“.'
+            },
+            {
+              title: '2. Quattro-Allradtechnologie & Rallye',
+              body: 'Audi spielte mit seiner quattro-Technologie eine wichtige Rolle bei der Entwicklung von Allradantriebssystemen. Quattro wurde besonders durch Rallye-Wettbewerbe bekannt und sorgte für eine bessere Straßenlage und Fahrzeugkontrolle.'
+            },
+            {
+              title: '3. Sicherheit, digitale Systeme & Elektromotoren',
+              body: 'Audi legt großen Wert auf die Entwicklung von Fahrzeugsicherheit, digitalen Systemen und Elektromotoren.'
+            },
+            {
+              title: '4. Die vier Ringe des Audi-Logos',
+              body: 'Die vier Ringe des Audi-Logos stehen für den Zusammenschluss der vier Traditionsmarken Audi, DKW, Horch und Wanderer und sind weltweit das Markenzeichen für technischen Fortschritt.'
+            }
+          ]
+        }
+      }
+    ];
+
+    const QUIZ_QUESTIONS = {
+      hy: [
+        { q: 'Ո՞վ 1886 թվականին ստեղծեց բենզինային շարժիչով առաջին ավտոմեքենաներից մեկը։', opts: ['Կարլ Բենց', 'Ֆերդինանդ Պորշե', 'Էմիլ Ելինեկ'], ok: 0 },
+        { q: 'Ի՞նչ էր արտադրում BMW-ն 1916 թվականին՝ իր պատմության սկզբում։', opts: ['Շքեղ սեդաններ', 'Ինքնաթիռների շարժիչներ', 'Մոտոցիկլներ'], ok: 1 },
+        { q: 'Ինչպե՞ս է հնչում Audi-ի հայտնի կարգախոսը։', opts: ['Freude am Fahren', 'Vorsprung durch Technik', 'Das Beste oder nichts'], ok: 1 },
+        { q: 'Ո՞ր քաղաքն է խորհրդանշում 1952 թ. Porsche-ի զինանշանի վրա պատկերված ձին։', opts: ['Մյունխեն', 'Վոլֆսբուրգ', 'Շտուտգարտ'], ok: 2 },
+        { q: 'Volkswagen-ի ո՞ր մոդելն է 1974-ից ի վեր վաճառվել ավելի քան 35 միլիոն անգամ։', opts: ['VW Golf', 'VW ID.3', 'VW Tiguan'], ok: 0 }
+      ],
+      de: [
+        { q: 'Wer entwickelte 1886 eines der ersten Automobile mit Benzinmotor?', opts: ['Carl Benz', 'Ferdinand Porsche', 'Emil Jellinek'], ok: 0 },
+        { q: 'Was stellte BMW im Jahr 1916 ganz am Anfang her?', opts: ['Luxuslimousinen', 'Flugzeugmotoren', 'Motorräder'], ok: 1 },
+        { q: 'Wie lautet der berühmte Slogan von Audi?', opts: ['Freude am Fahren', 'Vorsprung durch Technik', 'Das Beste oder nichts'], ok: 1 },
+        { q: 'Welche Stadt symbolisiert das Pferd im Porsche-Wappen von 1952?', opts: ['München', 'Wolfsburg', 'Stuttgart'], ok: 2 },
+        { q: 'Welches VW-Modell wurde seit 1974 über 35 Millionen Mal verkauft?', opts: ['VW Golf', 'VW ID.3', 'VW Tiguan'], ok: 0 }
+      ]
+    };
+
+    // =========================================================================
+    // 3. APPLICATION STATE & REALISTIC WEB AUDIO ENGINE REV SYNTHESIS
+    // =========================================================================
+    let currentLang = 'hy';
+    let currentView = 'overview';
+    let activePhotoIdx = { porsche: 0, volkswagen: 0, bmw: 0, mercedes: 0, audi: 0 };
+    let bmwChapterFilter = 'all';
+    let quizAnswers = {};
+    let slideshowTimer = null;
+    let lightboxState = { brandId: 'porsche', index: 0 };
+    let audioCtx = null;
+    let activeRpmInterval = null;
+
+    function triggerEngineSound(brandId) {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const duration = 2.1;
+
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        const profiles = {
+          porsche: { f1: 92, f2: 138, peak: 295, type1: 'sawtooth', type2: 'triangle' },
+          volkswagen: { f1: 120, f2: 240, peak: 340, type1: 'sine', type2: 'triangle' },
+          bmw: { f1: 78, f2: 117, peak: 255, type1: 'sawtooth', type2: 'sawtooth' },
+          mercedes: { f1: 58, f2: 87, peak: 195, type1: 'sawtooth', type2: 'sine' },
+          audi: { f1: 84, f2: 168, peak: 275, type1: 'sawtooth', type2: 'triangle' }
+        };
+        const p = profiles[brandId] || profiles.porsche;
+
+        osc1.type = p.type1;
+        osc2.type = p.type2;
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(320, now);
+        filter.frequency.exponentialRampToValueAtTime(1450, now + 0.95);
+        filter.frequency.exponentialRampToValueAtTime(420, now + duration);
+
+        // Rev blip + gear shift curve
+        osc1.frequency.setValueAtTime(p.f1, now);
+        osc1.frequency.exponentialRampToValueAtTime(p.peak, now + 0.85);
+        osc1.frequency.exponentialRampToValueAtTime(p.peak * 0.65, now + 1.05);
+        osc1.frequency.exponentialRampToValueAtTime(p.peak * 1.08, now + 1.65);
+        osc1.frequency.exponentialRampToValueAtTime(p.f1 * 1.15, now + duration);
+
+        osc2.frequency.setValueAtTime(p.f2, now);
+        osc2.frequency.exponentialRampToValueAtTime(p.peak * 1.5, now + 0.85);
+        osc2.frequency.exponentialRampToValueAtTime(p.peak, now + 1.05);
+        osc2.frequency.exponentialRampToValueAtTime(p.peak * 1.6, now + 1.65);
+        osc2.frequency.exponentialRampToValueAtTime(p.f2 * 1.15, now + duration);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.14);
+        gain.gain.setValueAtTime(0.16, now + 1.65);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration);
+        osc2.stop(now + duration);
+
+        // Animate RPM bar if visible on page
+        const rpmBar = document.getElementById('rpm-fill');
+        const rpmText = document.getElementById('rpm-val');
+        if (rpmBar && rpmText) {
+          clearInterval(activeRpmInterval);
+          let elapsed = 0;
+          activeRpmInterval = setInterval(() => {
+            elapsed += 60;
+            const progress = elapsed / (duration * 1000);
+            if (progress >= 1) {
+              clearInterval(activeRpmInterval);
+              rpmBar.style.width = '14%';
+              rpmText.textContent = '950 RPM';
+              return;
+            }
+            const wave = progress < 0.42
+              ? 14 + (progress / 0.42) * 82
+              : progress < 0.52
+                ? 62
+                : progress < 0.8
+                  ? 62 + ((progress - 0.52) / 0.28) * 36
+                  : 98 - ((progress - 0.8) / 0.2) * 84;
+            rpmBar.style.width = `${Math.round(wave)}%`;
+            rpmText.textContent = `${Math.round(800 + wave * 72)} RPM`;
+          }, 60);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 4. LIGHTBOX, SLIDESHOW & THEME CONTROLS
+    // =========================================================================
+    function openLightbox(brandId, idx = 0) {
+      const b = BRANDS.find(x => x.id === brandId);
+      if (!b) return;
+      lightboxState = { brandId, index: idx };
+      updateLightboxView();
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function stepLightbox(dir) {
+      const b = BRANDS.find(x => x.id === lightboxState.brandId);
+      if (!b) return;
+      lightboxState.index = (lightboxState.index + dir + b.photos.length) % b.photos.length;
+      updateLightboxView();
+    }
+
+    function updateLightboxView() {
+      const b = BRANDS.find(x => x.id === lightboxState.brandId);
+      const photo = b.photos[lightboxState.index];
+      const img = document.getElementById('lightbox-img');
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = getFallbackCarPhoto(b.name, b.c1, b.c2);
+      };
+      img.src = photo.url;
+      const label = currentLang === 'hy' ? photo.labelHy : photo.labelDe;
+      document.getElementById('lightbox-caption').textContent = `${b.name} — ${label} (${lightboxState.index + 1}/${b.photos.length})`;
+    }
+
+    function applyBrandTheme(viewId) {
+      const b = BRANDS.find(x => x.id === viewId);
+      const root = document.documentElement.style;
+      root.setProperty('--accent-primary', b ? b.c1 : '#e11d48');
+      root.setProperty('--accent-secondary', b ? b.c2 : '#f59e0b');
+      root.setProperty('--accent-glow', b ? b.glow : 'rgba(225, 29, 72, 0.25)');
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      renderAll();
+      if (!document.getElementById('lightbox-modal').classList.contains('hidden')) {
+        updateLightboxView();
+      }
+    }
+
+    function navigateTo(viewId) {
+      currentView = viewId;
+      applyBrandTheme(viewId);
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectBrandPhoto(brandId, idx) {
+      activePhotoIdx[brandId] = idx;
+      renderAll();
+    }
+
+    function toggleSlideshow() {
+      const order = ['overview', 'porsche', 'volkswagen', 'bmw', 'mercedes', 'audi', 'compare', 'quiz'];
+      if (slideshowTimer) {
+        clearInterval(slideshowTimer);
+        slideshowTimer = null;
+      } else {
+        slideshowTimer = setInterval(() => {
+          const nextIdx = (order.indexOf(currentView) + 1) % order.length;
+          navigateTo(order[nextIdx]);
+        }, 6500);
+      }
+      renderHeaderControls();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lightbox-modal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        return;
+      }
+      const order = ['overview', 'porsche', 'volkswagen', 'bmw', 'mercedes', 'audi', 'compare', 'quiz'];
+      const idx = order.indexOf(currentView);
+      if (e.key === 'ArrowRight' && idx >= 0) {
+        navigateTo(order[(idx + 1) % order.length]);
+      } else if (e.key === 'ArrowLeft' && idx >= 0) {
+        navigateTo(order[(idx - 1 + order.length) % order.length]);
+      }
+    });
+
+    // =========================================================================
+    // 5. RENDERING ENGINE
+    // =========================================================================
+    function renderHeaderControls() {
+      const isHy = currentLang === 'hy';
+      const hyBtn = document.getElementById('lang-hy');
+      const deBtn = document.getElementById('lang-de');
+
+      hyBtn.className = isHy
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer accent-btn text-white'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white';
+
+      deBtn.className = !isHy
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer accent-btn text-white'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white';
+
+      document.getElementById('slideshow-icon').textContent = slideshowTimer ? '⏸' : '▶';
+      document.getElementById('slideshow-label').textContent = slideshowTimer
+        ? (isHy ? 'Դադարեցնել' : 'Stopp')
+        : (isHy ? 'Սլայդ-շոու' : 'Präsentation');
+
+      document.getElementById('footer-title').textContent = isHy
+        ? 'Գերմանական Ավտոբրենդներ • Պաշտոնական Շոուրում Ներկայացում'
+        : 'Deutsche Automarken • Interaktive Showroom-Präsentation';
+      document.getElementById('footer-hint').textContent = isHy
+        ? 'Օգտագործեք ← / → ստեղները էջերը փոխելու համար'
+        : 'Pfeiltasten ← / → zur Navigation verwenden';
+    }
+
+    function renderNavigation() {
+      const isHy = currentLang === 'hy';
+      const items = [
+        { id: 'overview', label: isHy ? 'Բոլոր Մակնիշները' : 'Übersicht' },
+        ...BRANDS.map(b => ({ id: b.id, label: b.name })),
+        { id: 'compare', label: isHy ? 'Համեմատություն' : 'Vergleich' },
+        { id: 'quiz', label: isHy ? 'Վիկտորինա' : 'Quiz' }
+      ];
+
+      document.getElementById('nav-tabs').innerHTML = items.map(item => {
+        const active = currentView === item.id;
+        return `
+          <button onclick="navigateTo('${item.id}')"
+            class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer border ${
+              active
+                ? 'bg-white/15 text-white border-white/30 shadow-lg'
+                : 'bg-white/[0.03] text-slate-400 border-transparent hover:text-white hover:bg-white/[0.08]'
+            }">
+            ${item.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderOverview() {
+      const isHy = currentLang === 'hy';
+      return `
+        <div class="animate-view space-y-8">
+          <!-- Showroom Hero Banner -->
+          <section class="glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+            <div class="max-w-3xl relative z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold tracking-wider uppercase text-amber-300 mb-4">
+                <span>🇩🇪</span>
+                <span>${isHy ? 'Գերմանական Ավտոմոբիլային Ինժեներիա' : 'Deutsche Automobilkunst & Ingenieurskunst'}</span>
+              </div>
+              <h1 class="brand-gradient-text text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4">
+                ${isHy ? 'Գերմանական Ավտոբրենդներ' : 'Deutsche Automarken'}
+              </h1>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                ${isHy
+                  ? 'Բացահայտեք համաշխարհային ավտոարդյունաբերության հինգ լեգենդար գերմանական մակնիշները՝ Porsche, Volkswagen, BMW, Mercedes-Benz և Audi։ Ընտրեք ցանկացած բրենդ՝ իրական լուսանկարները, տեխնիկական տվյալները, շարժիչի ձայնը և ամբողջական պատմությունը դիտելու համար։'
+                  : 'Entdecken Sie die fünf legendären deutschen Automobilhersteller: Porsche, Volkswagen, BMW, Mercedes-Benz und Audi. Wählen Sie eine Marke für hochauflösende Fahrzeuggalerien, technische Daten, Motorsound und alle Details.'}
+              </p>
+              <div class="flex flex-wrap items-center gap-3">
+                <button onclick="navigateTo('porsche')" class="accent-btn px-5 py-2.5 rounded-xl text-sm font-extrabold text-white transition cursor-pointer">
+                  ${isHy ? 'Սկսել Porsche-ից →' : 'Mit Porsche starten →'}
+                </button>
+                <button onclick="navigateTo('compare')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition cursor-pointer">
+                  ${isHy ? 'Տեխնիկական համեմատություն' : 'Technischer Vergleich'}
+                </button>
+                <button onclick="navigateTo('quiz')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition cursor-pointer">
+                  ${isHy ? '🏆 Վիկտորինա' : '🏆 Marken-Quiz'}
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5 Brand Showcase Cards with Real Photos -->
+          <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${BRANDS.map(b => {
+              const fallback = getFallbackCarPhoto(b.name, b.c1, b.c2);
+              const data = b[currentLang];
+              const specs = b.specs[currentLang];
+              return `
+                <article onclick="navigateTo('${b.id}')"
+                  class="glass-card group rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between">
+                  <div>
+                    <!-- Real Car Photograph Header -->
+                    <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-950">
+                      <img src="${b.photos[0].url}"
+                           onerror="this.onerror=null;this.src='${fallback}';"
+                           alt="${b.name}"
+                           class="hero-image-zoom w-full h-full object-cover" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-[#0e121b] via-black/25 to-transparent"></div>
+                      <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-bold text-slate-200">
+                        ${specs[0].val}
+                      </div>
+                      <div class="absolute top-3 right-3 p-1.5 rounded-xl bg-black/65 backdrop-blur-md border border-white/15">
+                        ${BRAND_LOGOS[b.id]}
+                      </div>
+                      <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+                        <h2 class="text-2xl font-black text-white tracking-tight">${b.name}</h2>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-md text-white">
+                          ${b.photos.length} ${isHy ? 'լուսանկար' : 'Fotos'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-5">
+                      <p class="text-xs font-bold uppercase tracking-wider mb-2" style="color:${b.c2};">${data.tagline}</p>
+                      <p class="text-sm text-slate-300 leading-relaxed line-clamp-3">${data.summary}</p>
+                    </div>
+                  </div>
+
+                  <div class="px-5 py-3.5 border-t border-white/10 bg-white/[0.02] flex items-center justify-between text-xs font-extrabold">
+                    <span class="text-slate-300 group-hover:text-white transition">
+                      ${isHy ? 'Բացել մանրամասն ներկայացումը' : 'Präsentation öffnen'}
+                    </span>
+                    <span style="color:${b.c2};" class="group-hover:translate-x-1 transition-transform">→</span>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    function renderBrandDetail(brandId) {
+      const b = BRANDS.find(x => x.id === brandId);
+      if (!b) return renderOverview();
+
+      const isHy = currentLang === 'hy';
+      const data = b[currentLang];
+      const specs = b.specs[currentLang];
+      const photoIdx = activePhotoIdx[b.id] || 0;
+      const currentPhoto = b.photos[photoIdx];
+      const fallback = getFallbackCarPhoto(b.name, b.c1, b.c2);
+
+      const filteredSections = (b.id === 'bmw' && bmwChapterFilter !== 'all')
+        ? data.sections.filter((_, idx) => String(idx + 1) === bmwChapterFilter)
+        : data.sections;
+
+      const brandIndex = BRANDS.findIndex(x => x.id === b.id);
+      const prevBrand = BRANDS[(brandIndex - 1 + BRANDS.length) % BRANDS.length];
+      const nextBrand = BRANDS[(brandIndex + 1) % BRANDS.length];
+
+      return `
+        <div class="animate-view space-y-6">
+          <!-- Top Brand Action Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('overview')"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition cursor-pointer">
+              ${isHy ? '← Բոլոր մակնիշները' : '← Zurück zur Übersicht'}
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button onclick="navigateTo('${prevBrand.id}')"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition cursor-pointer">
+                ← ${prevBrand.name}
+              </button>
+              <button onclick="navigateTo('${nextBrand.id}')"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition cursor-pointer">
+                ${nextBrand.name} →
+              </button>
+            </div>
+          </div>
+
+          <!-- Showroom Hero Card with Real Interactive Car Gallery -->
+          <section class="glass-panel rounded-3xl overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <!-- Left/Top: Large Real Car Photograph + Gallery Switcher -->
+              <div class="lg:col-span-7 bg-slate-950 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+                <div class="relative h-64 sm:h-96 lg:h-[420px] w-full overflow-hidden group cursor-zoom-in"
+                     onclick="openLightbox('${b.id}', ${photoIdx})">
+                  <img src="${currentPhoto.url}"
+                       onerror="this.onerror=null;this.src='${fallback}';"
+                       alt="${b.name}"
+                       class="hero-image-zoom w-full h-full object-cover" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-black/30"></div>
+
+                  <div class="absolute top-4 left-4 flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-black/70 backdrop-blur-md border border-white/15">
+                    ${BRAND_LOGOS[b.id]}
+                    <span class="text-base sm:text-lg font-black text-white">${b.name}</span>
+                  </div>
+
+                  <button onclick="event.stopPropagation(); openLightbox('${b.id}', ${photoIdx})"
+                    class="absolute bottom-4 right-4 px-3.5 py-2 rounded-xl bg-black/75 hover:bg-black text-white text-xs font-bold border border-white/20 backdrop-blur-md transition cursor-pointer">
+                    🔍 ${isHy ? 'Բացել մեծ չափով (HD)' : 'Vollbild (HD)'}
+                  </button>
+
+                  <div class="absolute bottom-4 left-4 text-xs sm:text-sm font-bold text-slate-200">
+                    ${isHy ? currentPhoto.labelHy : currentPhoto.labelDe}
+                  </div>
+                </div>
+
+                <!-- 3-Photo Thumbnail Strip -->
+                <div class="grid grid-cols-3 gap-2.5 p-3.5 bg-[#090c13]">
+                  ${b.photos.map((ph, idx) => `
+                    <button onclick="selectBrandPhoto('${b.id}', ${idx})"
+                      class="relative h-16 sm:h-20 rounded-xl overflow-hidden border-2 transition cursor-pointer ${
+                        idx === photoIdx ? 'border-amber-400 scale-[1.01] shadow-lg' : 'border-transparent opacity-65 hover:opacity-100'
+                      }">
+                      <img src="${ph.url}"
+                           onerror="this.onerror=null;this.src='${fallback}';"
+                           alt="${b.name} ${idx + 1}"
+                           class="w-full h-full object-cover" />
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Right: Brand Header, Telemetry Specs & Engine Rev Audio -->
+              <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                <div>
+                  <div class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 border border-white/15 mb-3" style="color:${b.c2};">
+                    ${isHy ? 'Պաշտոնական պրոֆիլ' : 'Markenprofil'}
+                  </div>
+                  <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight mb-2">${b.name}</h1>
+                  <p class="text-sm sm:text-base font-semibold text-slate-300 mb-5">${data.tagline}</p>
+
+                  <!-- Technical Telemetry Grid -->
+                  <div class="space-y-2.5 border-t border-white/10 pt-4">
+                    ${specs.map(sp => `
+                      <div class="flex items-center justify-between gap-2 text-xs sm:text-sm py-1.5 border-b border-white/5">
+                        <span class="text-slate-400 font-medium">${sp.label}</span>
+                        <span class="text-white font-bold text-right">${sp.val}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Realistic Engine Sound & Live RPM Meter -->
+                <div class="p-4 rounded-2xl bg-black/45 border border-white/10 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      ${isHy ? 'Շարժիչի ակուստիկա' : 'Motor-Akustik'}
+                    </span>
+                    <span id="rpm-val" class="text-xs font-mono font-bold text-amber-300">950 RPM</span>
+                  </div>
+                  <div class="h-2 w-full rounded-full bg-white/10 overflow-hidden">
+                    <div id="rpm-fill" class="h-full rounded-full transition-all duration-75"
+                         style="width:14%; background: linear-gradient(90deg, ${b.c1}, ${b.c2});"></div>
+                  </div>
+                  <button onclick="triggerEngineSound('${b.id}')"
+                    class="w-full accent-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold text-white transition cursor-pointer flex items-center justify-center gap-2">
+                    <span>🔊</span>
+                    <span>${isHy ? 'Գործարկել շարժիչը (Լսել ձայնը)' : 'Motor starten (Sound anhören)'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BMW Chapter Filter Bar (for all 9 sections) -->
+          ${b.id === 'bmw' ? `
+            <section class="glass-panel rounded-2xl p-4 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">
+                ${isHy ? 'Բաժիններ (1–9)՝' : 'Kapitel (1–9):'}
+              </span>
+              <button onclick="bmwChapterFilter='all'; renderAll();"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  bmwChapterFilter === 'all' ? 'accent-btn text-white' : 'bg-white/5 hover:bg-white/10 text-slate-300'
+                }">
+                ${isHy ? 'Բոլոր 9 բաժինները' : 'Alle 9 Kapitel'}
+              </button>
+              ${data.sections.map((_, idx) => `
+                <button onclick="bmwChapterFilter='${idx + 1}'; renderAll();"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                    bmwChapterFilter === String(idx + 1) ? 'accent-btn text-white' : 'bg-white/5 hover:bg-white/10 text-slate-300'
+                  }">
+                  ${idx + 1}
+                </button>
+              `).join('')}
+            </section>
+          ` : ''}
+
+          <!-- Detailed Brand Content Cards -->
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${filteredSections.map(sec => `
+              <article class="glass-card rounded-2xl p-6 space-y-3">
+                <h2 class="text-lg font-extrabold text-white flex items-start gap-2.5">
+                  <span class="w-2 h-6 rounded-full shrink-0 mt-0.5" style="background: linear-gradient(180deg, ${b.c1}, ${b.c2});"></span>
+                  <span>${sec.title}</span>
+                </h2>
+                ${sec.body ? `<p class="text-sm sm:text-[15px] text-slate-300 leading-relaxed">${sec.body}</p>` : ''}
+                ${sec.bullets ? `
+                  <ul class="space-y-2 text-sm text-slate-300 pt-1">
+                    ${sec.bullets.map(item => `
+                      <li class="flex items-start gap-2.5">
+                        <span class="font-bold mt-0.5" style="color:${b.c2};">•</span>
+                        <span>${item}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                ` : ''}
+              </article>
+            `).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    function renderComparison() {
+      const isHy = currentLang === 'hy';
+      const rows = [
+        {
+          brand: 'Mercedes-Benz', id: 'mercedes',
+          origin: isHy ? '1886 թ., Գերմանիա (Կարլ Բենց)' : '1886, Deutschland (Carl Benz)',
+          emblem: isHy ? 'Եռաթև աստղ (ցամաք, ջուր, օդ)' : 'Dreizackiger Stern (Land, Wasser, Luft)',
+          strength: isHy ? 'Շքեղություն, հարմարավետություն և անվտանգություն' : 'Luxus, Komfort & Sicherheitssysteme'
+        },
+        {
+          brand: 'BMW', id: 'bmw',
+          origin: isHy ? '1916 թ., Մյունխեն (Բավարիա)' : '1916, München (Bayern)',
+          emblem: isHy ? 'Բավարիայի կապույտ և սպիտակ գույներ' : 'Blaue und weiße Farben Bayerns',
+          strength: isHy ? 'Սպորտային դինամիկա, M-սերիա և Neue Klasse' : 'Sportlichkeit, BMW M & Neue Klasse'
+        },
+        {
+          brand: 'Audi', id: 'audi',
+          origin: isHy ? 'Ինգոլշտադտ, Գերմանիա' : 'Ingolstadt, Deutschland',
+          emblem: isHy ? 'Չորս միահյուսված օղակներ' : 'Die vier Ringe',
+          strength: isHy ? 'quattro լիաքարշակ համակարգ և թվային տեխնիկա' : 'quattro-Allradantrieb & Digitaltechnik'
+        },
+        {
+          brand: 'Porsche', id: 'porsche',
+          origin: isHy ? '1931 թ., Շտուտգարտ (Զինանշան՝ 1952)' : '1931, Stuttgart (Wappen 1952)',
+          emblem: isHy ? 'Շտուտգարտի ձին և Վյուրտեմբերգի գույները' : 'Stuttgarter Pferd & Wappen Württembergs',
+          strength: isHy ? 'Սպորտային ավանդույթ, ուժ և արագություն' : 'Tradition, Kraft & Geschwindigkeit'
+        },
+        {
+          brand: 'Volkswagen', id: 'volkswagen',
+          origin: isHy ? '1937 թ., Վոլֆսբուրգ' : '1937, Wolfsburg',
+          emblem: isHy ? 'VW շրջանաձև էմբլեմ' : 'VW-Emblem',
+          strength: isHy ? 'Համաշխարհային մոդելներ (Golf, Käfer) և ID. էլեկտրաշարք' : 'Weltbestseller (Golf, Käfer) & ID.-Familie'
+        }
+      ];
+
+      return `
+        <div class="animate-view space-y-6">
+          <section class="glass-panel rounded-3xl p-6 sm:p-8">
+            <h1 class="brand-gradient-text text-2xl sm:text-4xl font-black mb-2">
+              ${isHy ? 'Գերմանական 5 Բրենդների Համեմատություն' : 'Vergleich der 5 deutschen Automarken'}
+            </h1>
+            <p class="text-sm text-slate-300">
+              ${isHy
+                ? 'Սեղմեք ցանկացած մակնիշի վրա՝ դրա ամբողջական էջն ու լուսանկարները դիտելու համար։'
+                : 'Klicken Sie auf eine Marke, um direkt zur jeweiligen Markenpräsentation zu wechseln.'}
+            </p>
+          </section>
+
+          <section class="glass-panel rounded-3xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-white/15 bg-white/[0.04] text-xs uppercase tracking-wider text-slate-300">
+                    <th class="py-4 px-5">${isHy ? 'Մակնիշ' : 'Marke'}</th>
+                    <th class="py-4 px-5">${isHy ? 'Հիմնադրում / Ծագում' : 'Ursprung'}</th>
+                    <th class="py-4 px-5">${isHy ? 'Խորհրդանիշ / Լոգո' : 'Markenzeichen'}</th>
+                    <th class="py-4 px-5">${isHy ? 'Հիմնական առավելություն' : 'Kernstärke'}</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/10">
+                  ${rows.map(r => `
+                    <tr onclick="navigateTo('${r.id}')" class="hover:bg-white/[0.06] transition cursor-pointer">
+                      <td class="py-4 px-5 font-extrabold text-white flex items-center gap-3">
+                        ${BRAND_LOGOS[r.id]}
+                        <span>${r.brand}</span>
+                      </td>
+                      <td class="py-4 px-5 text-slate-300">${r.origin}</td>
+                      <td class="py-4 px-5 text-slate-300">${r.emblem}</td>
+                      <td class="py-4 px-5 font-semibold text-amber-300">${r.strength}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const isHy = currentLang === 'hy';
+      const questions = QUIZ_QUESTIONS[currentLang];
+      const score = questions.reduce((acc, q, idx) => acc + (quizAnswers[idx] === q.ok ? 1 : 0), 0);
+
+      return `
+        <div class="animate-view space-y-6 max-w-4xl mx-auto">
+          <section class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 class="brand-gradient-text text-2xl sm:text-3xl font-black mb-1">
+                ${isHy ? '🏆 Գերմանական Ավտոբրենդներ – Վիկտորինա' : '🏆 Deutsche Automarken – Wissens-Quiz'}
+              </h1>
+              <p class="text-sm text-slate-300">
+                ${isHy ? 'Ձեր արդյունքը՝' : 'Aktueller Punktestand:'}
+                <strong class="text-amber-300 text-base ml-1">${score} / ${questions.length}</strong>
+              </p>
+            </div>
+            <button onclick="quizAnswers={}; renderAll();"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/10 hover:bg-white/15 border border-white/15 text-white transition cursor-pointer">
+              ${isHy ? '↻ Սկսել նորից' : '↻ Neu starten'}
+            </button>
+          </section>
+
+          <div class="space-y-4">
+            ${questions.map((q, qi) => {
+              const answered = quizAnswers[qi] !== undefined;
+              return `
+                <article class="glass-card rounded-2xl p-6 space-y-3">
+                  <h3 class="text-base font-extrabold text-white flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-lg accent-btn text-white text-xs font-black flex items-center justify-center shrink-0">
+                      ${qi + 1}
+                    </span>
+                    <span>${q.q}</span>
+                  </h3>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                    ${q.opts.map((opt, oi) => {
+                      let btnClass = 'bg-white/[0.04] border-white/10 text-slate-200 hover:bg-white/10';
+                      if (answered) {
+                        if (oi === q.ok) btnClass = 'bg-emerald-500/20 border-emerald-400 text-emerald-200';
+                        else if (oi === quizAnswers[qi]) btnClass = 'bg-rose-500/20 border-rose-400 text-rose-200';
+                        else btnClass = 'bg-white/[0.02] border-white/5 text-slate-500';
+                      }
+                      return `
+                        <button onclick="if(quizAnswers[${qi}]===undefined){ quizAnswers[${qi}]=${oi}; triggerEngineSound(${oi===q.ok ? "'porsche'" : "'mercedes'"}); renderAll(); }"
+                          class="p-3 rounded-xl border text-left text-xs sm:text-sm font-bold transition cursor-pointer flex items-center justify-between ${btnClass}">
+                          <span>${opt}</span>
+                          <span>${answered && oi === q.ok ? '✓' : ''}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderHeaderControls();
+      renderNavigation();
+      const root = document.getElementById('app-root');
+      if (currentView === 'overview') root.innerHTML = renderOverview();
+      else if (currentView === 'compare') root.innerHTML = renderComparison();
+      else if (currentView === 'quiz') root.innerHTML = renderQuiz();
+      else root.innerHTML = renderBrandDetail(currentView);
+    }
+
+    // Initialize showroom on load
+    applyBrandTheme('overview');
+    renderAll();
+  </script>
+</body>
+</html>
